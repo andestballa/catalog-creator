@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model catalog_items {
+  id          Int       @id @default(autoincrement())
+  catalog_id  Int?
+  title       String?   @db.VarChar(255)
+  description String?
+  price       Decimal?  @db.Decimal
+  image_url   String?
+  catalogs    catalogs? @relation(fields: [catalog_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model catalogs {
+  id               Int             @id @default(autoincrement())
+  name             String          @db.VarChar(255)
+  rows_per_page    Int
+  columns_per_page Int
+  created_at       DateTime?       @default(now()) @db.Timestamp(6)
+  catalog_items    catalog_items[]
+}

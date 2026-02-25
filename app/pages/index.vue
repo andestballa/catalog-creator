@@ -5,7 +5,7 @@
         </div>
 
         <ul class="list-disc">
-            <li>Dashboard that creates catalogs</li>
+            <li class="m-4">Dashboard that creates catalogs</li>
             <li>Features</li>
             <li>Drag and drop csv file with selected format</li>
             <li>Create catalog from this csv file</li>
@@ -16,7 +16,7 @@
         </ul>
 
         <section>
-            <h2 class="text-xl my-4">List of catalogs</h2>
+            <h2 class="text-xl my-4 text-blue-800">List of catalogs</h2>
             <p v-for="catalog in catalogs" :key="catalog.id">
                 {{ catalog.title }}
             </p>
